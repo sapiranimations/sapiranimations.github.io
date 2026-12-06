@@ -6,19 +6,32 @@
 /* ---------- 1. CLICK-TO-LOAD VIDEO EMBEDS ----------
    Each embed is a button with data-embed="https://player.vimeo.com/video/ID".
    The heavy iframe is only created when the visitor clicks. */
+/* Swaps the thumbnail button for the real video player.
+   muted = true starts the video silently (browsers only allow silent autoplay). */
+function loadVideo(button, muted) {
+  var url = button.dataset.embed;
+  if (!url || url.indexOf('[') !== -1) {
+    return; // still a placeholder like [REEL URL]: do nothing
+  }
+  var iframe = document.createElement('iframe');
+  iframe.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'autoplay=1' + (muted ? '&muted=1' : '');
+  iframe.title = button.dataset.title || 'Video';
+  iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+  iframe.allowFullscreen = true;
+  button.replaceWith(iframe);
+}
+
+var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 document.querySelectorAll('.video-play').forEach(function (button) {
-  button.addEventListener('click', function () {
-    var url = button.dataset.embed;
-    if (!url || url.indexOf('[') !== -1) {
-      return; // still a placeholder like [REEL URL]: do nothing
-    }
-    var iframe = document.createElement('iframe');
-    iframe.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'autoplay=1';
-    iframe.title = button.dataset.title || 'Video';
-    iframe.allow = 'autoplay; fullscreen; picture-in-picture';
-    iframe.allowFullscreen = true;
-    button.replaceWith(iframe);
-  });
+  // Clicking always loads the video (with sound, since the visitor chose to play)
+  button.addEventListener('click', function () { loadVideo(button, false); });
+
+  // Buttons marked data-autoplay start by themselves, muted, on page load.
+  // Visitors who asked for less motion still get click-to-play.
+  if (button.hasAttribute('data-autoplay') && !reducedMotion) {
+    loadVideo(button, true);
+  }
 });
 
 /* ---------- 2. FOOTER YEAR ---------- */
