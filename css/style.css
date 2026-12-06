@@ -1,0 +1,199 @@
+/* ==========================================================
+   style.css — the one shared stylesheet for the whole site
+   Sections: 1 Variables · 2 Base · 3 Header · 4 Hero
+             5 Video embed · 6 Project cards · 7 Project page
+             8 About · 9 Footer · 10 Desktop · 11 Reduced motion
+   ========================================================== */
+
+/* ---------- 1. VARIABLES (change colors and fonts here) ---------- */
+:root {
+  --color-bg:      #0B0D10;  /* page background */
+  --color-surface: #15181D;  /* cards */
+  --color-text:    #E8ECF1;  /* main text */
+  --color-muted:   #9AA4B2;  /* secondary text */
+  --color-accent:  #3AD6F0;  /* links, buttons, focus (clickable things only) */
+  --color-border:  #262B33;  /* dividers */
+
+  --font-heading: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --max-width: 1100px;
+  --gap: 1.5rem;
+}
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+img, video { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 .5em;
+}
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); }
+h3 { font-size: 1.3rem; font-weight: 500; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--color-accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Visible focus outline for keyboard users */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.muted { color: var(--color-muted); }
+
+/* Text only screen readers announce (e.g. which project a "View project" link is for) */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* "Skip to content" link (appears when you press Tab) */
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--color-accent); color: var(--color-bg);
+  padding: .5rem 1rem; z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- 3. HEADER / NAV ---------- */
+.site-header { border-bottom: 1px solid var(--color-border); }
+.site-header .container {
+  display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between;
+  gap: .5rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem;
+}
+.site-name {
+  font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem;
+  color: var(--color-text); text-decoration: none;
+}
+.site-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.site-nav a { color: var(--color-text); text-decoration: none; padding: .25rem 0; }
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--color-accent);
+  text-decoration: underline; text-underline-offset: .3em;
+}
+
+/* ---------- 4. HERO (intro + reel; stacked on phones) ---------- */
+.hero { padding: 2.5rem 0; }
+.hero .container { display: grid; gap: 2rem; align-items: center; }
+.hero-intro p { color: var(--color-muted); font-size: 1.1rem; }
+
+.button {
+  display: inline-block; padding: .7rem 1.4rem;
+  background: var(--color-accent); color: var(--color-bg);
+  font-weight: 500; text-decoration: none; border-radius: 6px;
+}
+.button:hover { filter: brightness(1.1); }
+
+/* ---------- 5. VIDEO EMBED (click-to-load) ---------- */
+.video-embed {
+  position: relative; aspect-ratio: 16 / 9;
+  background: var(--color-surface); border-radius: 8px; overflow: hidden;
+}
+.video-embed iframe, .video-embed img, .video-embed video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0;
+}
+.video-play {
+  position: absolute; inset: 0; width: 100%; padding: 0; border: 0;
+  background: transparent; cursor: pointer;
+}
+.video-play-icon {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 4.5rem; height: 4.5rem; border-radius: 50%;
+  background: rgba(11, 13, 16, .75); border: 2px solid var(--color-accent);
+  transition: transform .2s;
+}
+.video-play-icon::after {            /* the play triangle */
+  content: ""; position: absolute; top: 50%; left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid; border-width: .8rem 0 .8rem 1.3rem;
+  border-color: transparent transparent transparent var(--color-accent);
+}
+.video-play:hover .video-play-icon { transform: translate(-50%, -50%) scale(1.08); }
+
+/* ---------- 6. PROJECT CARDS (alternating on desktop) ---------- */
+.projects { padding: 2rem 0 3rem; }
+.projects > .container > h2 { margin-bottom: 1.5rem; }
+.project-card {
+  display: grid; gap: 1.25rem; align-items: center;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: 10px; padding: 1rem; margin-bottom: var(--gap);
+  transition: transform .2s;
+}
+.project-card:hover { transform: translateY(-4px); }
+.project-card img, .project-card video { border-radius: 6px; width: 100%; }
+.project-card p { color: var(--color-muted); }
+
+/* ---------- 7. PROJECT PAGE ---------- */
+.project-page { padding: 2.5rem 0 3rem; }
+.project-page section { margin-top: 2.5rem; }
+.details-list { display: grid; gap: .75rem; margin: 0; }
+.details-list dt { color: var(--color-muted); font-size: .9rem; }
+.details-list dd { margin: 0; }
+.stills { display: grid; gap: 1rem; }
+.stills figure { margin: 0; }
+.stills figcaption { color: var(--color-muted); font-size: .9rem; margin-top: .4rem; }
+.next-project { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+
+/* ---------- 8. ABOUT / CONTACT ---------- */
+.about { padding: 3rem 0; }
+.email-link {
+  display: inline-block; font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 6vw, 2.5rem); font-weight: 700;
+  word-break: break-word; margin: 1rem 0 2rem;
+}
+.profile-links { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.profile-links a {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .6rem 1rem; border: 1px solid var(--color-border);
+  border-radius: 6px; text-decoration: none;
+}
+.profile-links a:hover { border-color: var(--color-accent); }
+
+/* ---------- 9. FOOTER ---------- */
+.site-footer {
+  border-top: 1px solid var(--color-border); margin-top: 2rem;
+  padding: 1.5rem 0; color: var(--color-muted); font-size: .95rem;
+}
+.site-footer .container { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+
+/* ---------- 10. DESKTOP LAYOUT (wider than 800px) ---------- */
+@media (min-width: 800px) {
+  .hero .container { grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+  .project-card { grid-template-columns: 1.3fr 1fr; padding: 1.5rem; gap: 2rem; }
+  .project-card:nth-child(even) .project-media { order: 2; }  /* swap sides on every 2nd card */
+  .details-list { grid-template-columns: repeat(4, 1fr); }
+  .stills { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- 11. REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .project-card:hover { transform: none; }
+}

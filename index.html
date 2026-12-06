@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[NAME] — Character Animator &amp; Rigger</title>
+  <meta name="description" content="[INTRO LINE]">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Outfit (headings) + Inter (body). display=swap = text shows right away -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="index.html">[NAME]</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="mailto:[EMAIL]">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== HERO: intro (left) + reel (right) ===== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-intro">
+          <h1>[NAME] — Character Animator &amp; Rigger</h1>
+          <p>[INTRO LINE]</p>
+          <a class="button" href="mailto:[EMAIL]">Get in touch</a>
+        </div>
+
+        <!-- Reel: click-to-load. Replace [REEL URL] with a Vimeo/YouTube EMBED link,
+             e.g. https://player.vimeo.com/video/123456789 -->
+        <div class="video-embed">
+          <button class="video-play" type="button"
+                  data-embed="[REEL URL]" data-title="Showreel"
+                  aria-label="Play showreel">
+            <img src="assets/images/reel-poster.svg" width="1280" height="720"
+                 alt="Showreel thumbnail [REEL THUMBNAIL DESCRIPTION]">
+            <span class="video-play-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECT CARDS (copy one <article> per project; sides swap automatically) ===== -->
+    <section class="projects" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <h2 id="work-heading">Work</h2>
+
+        <!-- Project card (copy from here...) -->
+        <article class="project-card">
+          <div class="project-media">
+            <a href="projects/example-project.html">
+              <img src="assets/images/project-example-thumb.svg" width="1280" height="720"
+                   loading="lazy" alt="[PROJECT THUMBNAIL DESCRIPTION]">
+            </a>
+          </div>
+          <div class="project-text">
+            <h3>[PROJECT TITLE]</h3>
+            <p>[PROJECT ONE-LINER]</p>
+            <a href="projects/example-project.html">View project<span class="visually-hidden"> [PROJECT TITLE]</span> →</a>
+          </div>
+        </article>
+        <!-- ...to here) -->
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span class="js-year">2026</span> [NAME] · <a href="mailto:[EMAIL]">[EMAIL]</a></p>
+      <ul>
+        <li><a href="[LINKEDIN]">LinkedIn</a></li>
+        <li><a href="[ARTSTATION]">ArtStation</a></li>
+        <li><a href="[VIMEO]">Vimeo</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
