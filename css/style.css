@@ -11,8 +11,8 @@
   --color-surface: #15181D;  /* cards */
   --color-text:    #E8ECF1;  /* main text */
   --color-muted:   #9AA4B2;  /* secondary text */
-  --color-accent:  #BA2299;  /* buttons, focus outlines, play ring (clickable things only) */
-  --color-accent-text: #DB3BB9; /* lighter pink for small text links (passes 4.5:1 contrast) */
+  --color-accent:  #D2306B;  /* buttons, focus outlines, play ring (clickable things only) */
+  --color-accent-text: #D94F81; /* lighter pink for small text links (passes 4.5:1 contrast) */
   --color-border:  #262B33;  /* dividers */
 
   --font-heading: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
