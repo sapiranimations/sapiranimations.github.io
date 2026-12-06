@@ -81,7 +81,7 @@ File names: lowercase with hyphens, e.g. `robot-rig-thumb.webp`.
 
 ## 5. Content checklist (to fill in)
 - [ ] Name / display name: `[NAME]`
-- [ ] Intro line: `[INTRO LINE]`
+- [ ] Intro line: `My pink portfolio ;)`
 - [ ] Email: `[EMAIL]`
 - [ ] Reel link (Vimeo/YouTube): `[REEL URL]`
 - [ ] Profile links: `[LINKEDIN]`, `[ARTSTATION]`, `[VIMEO]`
