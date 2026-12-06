@@ -19,6 +19,32 @@ function loadVideo(button, muted) {
   iframe.allow = 'autoplay; fullscreen; picture-in-picture';
   iframe.allowFullscreen = true;
   button.replaceWith(iframe);
+
+  // When a Vimeo video ends, put the thumbnail button back in its place
+  if (url.indexOf('vimeo.com') !== -1) {
+    loadVimeoApi(function () {
+      var player = new Vimeo.Player(iframe);
+      player.on('ended', function () {
+        iframe.replaceWith(button); // the button still has its click handler
+      });
+    });
+  }
+}
+
+/* Loads Vimeo's helper script (player.js) once, only when a video is shown.
+   It lets the page know when the video has finished. */
+var vimeoApiCallbacks = [];
+function loadVimeoApi(callback) {
+  if (window.Vimeo) { callback(); return; }
+  vimeoApiCallbacks.push(callback);
+  if (vimeoApiCallbacks.length > 1) { return; } // script already loading
+  var script = document.createElement('script');
+  script.src = 'https://player.vimeo.com/api/player.js';
+  script.onload = function () {
+    vimeoApiCallbacks.forEach(function (cb) { cb(); });
+    vimeoApiCallbacks = [];
+  };
+  document.head.appendChild(script);
 }
 
 var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
