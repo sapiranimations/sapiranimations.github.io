@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- FLIGHT NG315 PROJECT PAGE: made from _template.html. Fill in the [PLACEHOLDERS]; delete optional sections you don't need. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight NG315 — Sapir Grinberg</title>
+  <meta name="description" content="[PROJECT ONE-LINER]">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;700&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css?v=4">
+  <script src="../js/main.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="../index.html">Sapir Grinberg</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="mailto:[EMAIL]">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project-page">
+    <div class="container">
+
+      <!-- REQUIRED: title + one-liner -->
+      <h1>Flight NG315</h1>
+      <p class="muted">[PROJECT ONE-LINER]</p>
+
+      <!-- REQUIRED: final result (Vimeo/YouTube embed with click-to-load) -->
+      <section aria-labelledby="result-heading">
+        <h2 id="result-heading">Final result</h2>
+        <div class="video-embed">
+          <button class="video-play" type="button"
+                  data-embed="https://player.vimeo.com/video/1253056722?h=d17b81bc2f" data-title="Flight NG315 final result"
+                  aria-label="Play final result">
+            <img src="../assets/images/flight-ng315.jpg" width="1280" height="720"
+                 alt="Flight NG315 thumbnail: a dark night sky full of faint stars">
+            <span class="video-play-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- Short looping clip instead? Use this and delete the block above:
+        <div class="video-embed">
+          <video src="../assets/video/[LOOP-NAME].mp4" poster="../assets/images/[POSTER].webp"
+                 autoplay muted loop playsinline width="1280" height="720"></video>
+        </div> -->
+      </section>
+
+      <!-- REQUIRED: process (breakdown video, rig demo, loop, or images) -->
+      <section aria-labelledby="process-heading">
+        <h2 id="process-heading">Process</h2>
+        <p>[PROCESS DESCRIPTION]</p>
+        <div class="video-embed">
+          <button class="video-play" type="button"
+                  data-embed="[PROCESS VIDEO EMBED URL]" data-title="Flight NG315 process"
+                  aria-label="Play process video">
+            <img src="../assets/images/project-example-thumb.svg" width="1280" height="720"
+                 loading="lazy" alt="[PROCESS THUMBNAIL DESCRIPTION]">
+            <span class="video-play-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- OPTIONAL: details (delete if unused) -->
+      <section aria-labelledby="details-heading">
+        <h2 id="details-heading">Details</h2>
+        <dl class="details-list">
+          <div><dt>Role</dt><dd>[ROLE]</dd></div>
+          <div><dt>Software</dt><dd>[SOFTWARE]</dd></div>
+          <div><dt>Year</dt><dd>[YEAR]</dd></div>
+          <div><dt>Duration</dt><dd>[DURATION]</dd></div>
+        </dl>
+      </section>
+
+      <!-- REQUIRED: next project (or link back to home) -->
+      <nav class="next-project" aria-label="Next project">
+        <a href="rig-demo.html">Next project: Girlie →</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span class="js-year">2026</span> Sapir Grinberg · <a href="mailto:[EMAIL]">[EMAIL]</a></p>
+      <ul>
+        <li><a href="[LINKEDIN]">LinkedIn</a></li>
+        <li><a href="[ARTSTATION]">ArtStation</a></li>
+        <li><a href="[VIMEO]">Vimeo</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
