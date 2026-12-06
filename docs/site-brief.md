@@ -54,7 +54,7 @@ Built from `projects/_template.html`. Flexible: core sections always appear, opt
 --color-surface:  #15181D;  /* cards, slightly lifted */
 --color-text:     #E8ECF1;  /* main text */
 --color-muted:    #9AA4B2;  /* secondary text, captions */
---color-accent:   #3AD6F0;  /* cool cyan: links, buttons, highlights */
+--color-accent:   #BA2299;  /* magenta pink: links, buttons, highlights */
 --color-border:   #262B33;  /* subtle dividers */
 ```
 Accent is for interactive things only (links, buttons, focus outlines), so it reliably means "clickable."

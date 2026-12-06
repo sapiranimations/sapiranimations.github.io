@@ -11,7 +11,8 @@
   --color-surface: #15181D;  /* cards */
   --color-text:    #E8ECF1;  /* main text */
   --color-muted:   #9AA4B2;  /* secondary text */
-  --color-accent:  #3AD6F0;  /* links, buttons, focus (clickable things only) */
+  --color-accent:  #BA2299;  /* buttons, focus outlines, play ring (clickable things only) */
+  --color-accent-text: #DB3BB9; /* lighter pink for small text links (passes 4.5:1 contrast) */
   --color-border:  #262B33;  /* dividers */
 
   --font-heading: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -47,7 +48,7 @@ h3 { font-size: 1.3rem; font-weight: 500; }
 
 p { margin: 0 0 1em; }
 
-a { color: var(--color-accent); text-underline-offset: .2em; }
+a { color: var(--color-accent-text); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
 
 /* Visible focus outline for keyboard users */
@@ -74,7 +75,7 @@ a:focus-visible, button:focus-visible {
 /* "Skip to content" link (appears when you press Tab) */
 .skip-link {
   position: absolute; left: -999px; top: 0;
-  background: var(--color-accent); color: var(--color-bg);
+  background: var(--color-accent); color: #FFFFFF;
   padding: .5rem 1rem; z-index: 100;
 }
 .skip-link:focus { left: 0; }
@@ -94,7 +95,7 @@ a:focus-visible, button:focus-visible {
 .site-nav a { color: var(--color-text); text-decoration: none; padding: .25rem 0; }
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-decoration: underline; text-underline-offset: .3em;
 }
 
@@ -105,7 +106,7 @@ a:focus-visible, button:focus-visible {
 
 .button {
   display: inline-block; padding: .7rem 1.4rem;
-  background: var(--color-accent); color: var(--color-bg);
+  background: var(--color-accent); color: #FFFFFF;  /* white text for contrast on pink */
   font-weight: 500; text-decoration: none; border-radius: 6px;
 }
 .button:hover { filter: brightness(1.1); }
