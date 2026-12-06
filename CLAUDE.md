@@ -10,7 +10,7 @@ I'm a 3D animator (character animation + rigging), not a developer. Treat me as 
 Two jobs: help me land a studio job and win freelance work.
 Every page should make it quick to see my best animation and to contact me.
 
-**Live site:** https://sapiranimations.github.io (GitHub Pages user site, published from the `main` branch root).
+**Live site:** https://sapiranimations.github.io/3D-animator-website/ (GitHub Pages project site, published from the `main` branch root). Always use relative links (no leading `/`) so pages work under the `/3D-animator-website/` folder.
 
 ## Audience
 - **Studio recruiters / art directors**: skim fast, care about my reel and technical skill.
@@ -33,7 +33,7 @@ Every page should make it quick to see my best animation and to contact me.
 
 ## File structure
 ```
-/                       repository root (repo: SapirAnimations.github.io)
+/                       repository root (repo: 3D-animator-website)
 ├── index.html          home: intro + reel, then project cards
 ├── about.html          about + contact
 ├── projects/           one HTML page per project
