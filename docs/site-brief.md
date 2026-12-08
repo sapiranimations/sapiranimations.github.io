@@ -41,7 +41,7 @@ Built from `projects/_template.html`. Flexible: core sections always appear, opt
 ### About / Contact — `about.html`
 - One-line intro at the top (placeholder, optional).
 - Email as a large, obvious `mailto:` link.
-- Profile links: LinkedIn, ArtStation, Vimeo (add/remove as needed), with accessible labels.
+- Profile links: LinkedIn, Instagram (add/remove as needed), with accessible labels.
 - No contact form, no CV download, no services list (for now).
 
 ## 3. Visual design
@@ -84,7 +84,7 @@ File names: lowercase with hyphens, e.g. `robot-rig-thumb.webp`.
 - [ ] Intro line: `My pink portfolio ;)`
 - [ ] Email: `[EMAIL]`
 - [ ] Reel link (Vimeo/YouTube): `[REEL URL]`
-- [ ] Profile links: `[LINKEDIN]`, `[ARTSTATION]`, `[VIMEO]`
+- [ ] Profile links: `[LINKEDIN]`, `[INSTAGRAM]`
 - [ ] Project 1: title, one-liner, final video, process asset, thumbnail
 - [ ] Project 2: (optional at launch)
 - [ ] Project 3: (optional at launch)
