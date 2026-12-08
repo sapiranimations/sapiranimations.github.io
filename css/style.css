@@ -17,6 +17,7 @@
 
   --font-heading: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script:  "Just Me Again Down Here", "Segoe Script", cursive;  /* home page name + title */
 
   --max-width: 1100px;
   --gap: 1.5rem;
@@ -88,7 +89,7 @@ a:focus-visible, button:focus-visible {
   gap: .5rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem;
 }
 .site-name {
-  font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem;
+  font-family: var(--font-script); font-weight: 400; font-size: 2rem; line-height: 1;
   color: var(--color-text); text-decoration: none;
 }
 .site-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
@@ -103,6 +104,17 @@ a:focus-visible, button:focus-visible {
 .hero { padding: 2.5rem 0; }
 .hero .container { display: grid; gap: 2rem; align-items: center; }
 .hero-intro p { color: var(--color-muted); font-size: 1.1rem; }
+
+/* Name + title: handwritten font, 70px on desktop (shrinks on phones so it fits) */
+.hero-title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 13vw, 70px);
+  line-height: 1.05;
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);  /* keeps the text readable over the video */
+}
+.hero-title span { display: block; }
 
 .button {
   display: inline-block; padding: .7rem 1.4rem;
@@ -187,7 +199,17 @@ a:focus-visible, button:focus-visible {
 
 /* ---------- 10. DESKTOP LAYOUT (wider than 800px) ---------- */
 @media (min-width: 800px) {
-  .hero .container { grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+  /* Hero: the reel fills the right side and its left edge fades to transparent,
+     so the name + title sit on top of the fade (both share the same grid row). */
+  .hero .container { grid-template-columns: repeat(12, 1fr); gap: 0; }
+  .hero-intro { grid-column: 1 / 8; grid-row: 1; z-index: 2; pointer-events: none; }
+  .hero-intro .button, .hero-intro a { pointer-events: auto; }
+  .hero-video {
+    grid-column: 2 / 13; grid-row: 1; z-index: 1;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  }
+  .hero-intro p { color: var(--color-text); text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
   .project-card { grid-template-columns: 1.3fr 1fr; padding: 1.5rem; gap: 2rem; }
   .project-card:nth-child(even) .project-media { order: 2; }  /* swap sides on every 2nd card */
   .details-list { grid-template-columns: repeat(4, 1fr); }
