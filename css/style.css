@@ -89,7 +89,7 @@ a:focus-visible, button:focus-visible {
   gap: .5rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem;
 }
 .site-name {
-  font-family: var(--font-script); font-weight: 400; font-size: 2rem; line-height: 1;
+  font-family: var(--font-script); font-weight: 400; font-size: 36px; line-height: 1;
   color: var(--color-text); text-decoration: none;
 }
 .site-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
