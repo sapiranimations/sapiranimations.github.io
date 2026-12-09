@@ -227,13 +227,18 @@ a:focus-visible, button:focus-visible {
 
 /* Only the handwritten font (Just Me Again Down Here) gets the pencil edge.
    Other text, images and videos stay crisp. */
-.pencil .site-name, .pencil .hero-title,
-.pencil .video-play-icon {
+.pencil .site-name, .pencil .hero-title {
   filter: url(#pencil);
 }
 
-/* Play button ring, drawn with the same line width */
-.pencil .video-play-icon { border-width: var(--line); }
+/* Play button: the dark circle stays smooth; only the ring and triangle are pencil-drawn */
+.pencil .video-play-icon { border: 0; }
+.pencil .video-play-icon::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: var(--line) solid var(--color-accent);
+  filter: url(#pencil);
+}
+.pencil .video-play-icon::after { filter: url(#pencil); }
 
 /* "Get in touch" outline: drawn as a separate pencil line so the text stays crisp */
 .pencil .button { position: relative; border: 0; }
