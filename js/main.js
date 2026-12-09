@@ -60,6 +60,29 @@ document.querySelectorAll('.video-play').forEach(function (button) {
   }
 });
 
+/* ---------- PENCIL LOOK ----------
+   Adds an invisible SVG "filter" that wobbles edges slightly and adds a little
+   grain, so text and lines look drawn with a pencil. CSS applies it with
+   filter: url(#pencil), but only once this class is on <html>, so the page
+   still looks right if the script doesn't run. */
+(function () {
+  var svg =
+    '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' +
+    '<filter id="pencil" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">' +
+      /* slow wobble: moves the edges by up to ~2px */
+      '<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="wobble"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="shaky"/>' +
+      /* fine grain: very slightly thins the line in spots, like graphite on paper */
+      '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="8" result="grain"/>' +
+      '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.0 0 0 0 0.55" result="grainAlpha"/>' +
+      '<feComposite in="shaky" in2="grainAlpha" operator="in"/>' +
+    '</filter></svg>';
+  var holder = document.createElement('div');
+  holder.innerHTML = svg;
+  document.body.insertBefore(holder.firstChild, document.body.firstChild);
+  document.documentElement.classList.add('pencil');
+})();
+
 /* ---------- 2. FOOTER YEAR ---------- */
 document.querySelectorAll('.js-year').forEach(function (el) {
   el.textContent = new Date().getFullYear();

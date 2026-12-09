@@ -2,7 +2,7 @@
    style.css — the one shared stylesheet for the whole site
    Sections: 1 Variables · 2 Base · 3 Header · 4 Hero
              5 Video embed · 6 Project cards · 7 Project page
-             8 About · 9 Footer · 10 Desktop · 11 Reduced motion
+             8 About · 9 Footer · 10 Desktop · 11 Pencil look · 12 Reduced motion
    ========================================================== */
 
 /* ---------- 1. VARIABLES (change colors and fonts here) ---------- */
@@ -21,6 +21,11 @@
 
   --max-width: 1100px;
   --gap: 1.5rem;
+
+  /* Pencil look: every drawn line (frames, underlines, dividers) uses this width,
+     matched to the stroke of the thin handwritten font (about 2px at the header size) */
+  --line: 2px;
+  --color-pencil: #9AA4B2;  /* graphite grey used for card frames */
 }
 
 /* ---------- 2. BASE ---------- */
@@ -215,7 +220,46 @@ a:focus-visible, button:focus-visible {
   .details-list { grid-template-columns: repeat(4, 1fr); }
 }
 
-/* ---------- 11. REDUCED MOTION ---------- */
+/* ---------- 11. PENCIL LOOK ----------
+   Everything here only applies once js/main.js adds the "pencil" class to <html>
+   (it also inserts the SVG filter these rules use). Body paragraphs stay crisp. */
+
+/* Text and links: headings, nav, links, buttons get the pencil edge */
+.pencil h1, .pencil h2, .pencil h3,
+.pencil .site-name, .pencil .site-nav a,
+.pencil a:not(.skip-link), .pencil .button,
+.pencil .video-play-icon {
+  filter: url(#pencil);
+}
+
+/* Underlines use the same line width */
+.pencil a, .pencil a:hover { text-decoration-thickness: var(--line); }
+.pencil .site-nav a:hover, .pencil .site-nav a[aria-current="page"] { text-decoration-thickness: var(--line); }
+
+/* Play button ring, drawn with the same line width */
+.pencil .video-play-icon { border-width: var(--line); }
+
+/* Project card frame: a pencil-drawn outline sits just inside the card edge */
+.pencil .project-card { position: relative; border: 0; }
+.pencil .project-card::before {
+  content: ""; position: absolute; inset: 6px;
+  border: var(--line) solid var(--color-pencil);
+  border-radius: 8px; pointer-events: none;
+  filter: url(#pencil);
+}
+
+/* Dividers (header bottom, footer top, next-project top) as pencil lines */
+.pencil .site-header, .pencil .site-footer, .pencil .next-project { position: relative; border: 0; }
+.pencil .site-header::after, .pencil .site-footer::before, .pencil .next-project::before {
+  content: ""; position: absolute; left: 0; right: 0;
+  border-top: var(--line) solid var(--color-border);
+  filter: url(#pencil); pointer-events: none;
+}
+.pencil .site-header::after  { bottom: 0; }
+.pencil .site-footer::before { top: 0; }
+.pencil .next-project::before { top: 0; }
+
+/* ---------- 12. REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .project-card:hover { transform: none; }
