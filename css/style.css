@@ -7,13 +7,13 @@
 
 /* ---------- 1. VARIABLES (change colors and fonts here) ---------- */
 :root {
-  --color-bg:      #0B0D10;  /* page background */
-  --color-surface: #15181D;  /* cards */
-  --color-text:    #E8ECF1;  /* main text */
-  --color-muted:   #9AA4B2;  /* secondary text */
+  --color-bg:      #0D0B11;  /* page background */
+  --color-surface: rgba(255, 255, 255, 0.07);  /* cards: neutral grey, slightly see-through */
+  --color-text:    #EDEDED;  /* main text */
+  --color-muted:   #A6A6A6;  /* secondary text */
   --color-accent:  #D2306B;  /* buttons, focus outlines, play ring (clickable things only) */
   --color-accent-text: #D94F81; /* lighter pink for small text links (passes 4.5:1 contrast) */
-  --color-border:  #262B33;  /* dividers */
+  --color-border:  #2C2A30;  /* dividers */
 
   --font-heading: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -25,7 +25,7 @@
   /* Pencil look: every drawn line (frames, underlines, dividers) uses this width,
      matched to the stroke of the thin handwritten font (about 2px at the header size) */
   --line: 2px;
-  --color-pencil: #9AA4B2;  /* graphite grey used for card frames */
+  --color-pencil: #A6A6A6;  /* graphite grey used for card frames */
 }
 
 /* ---------- 2. BASE ---------- */
@@ -123,10 +123,11 @@ a:focus-visible, button:focus-visible {
 
 .button {
   display: inline-block; padding: .7rem 1.4rem;
-  background: var(--color-accent); color: #FFFFFF;  /* white text for contrast on pink */
+  background: transparent; color: var(--color-accent-text);  /* outline button: pink line + pink text */
+  border: var(--line) solid var(--color-accent-text);
   font-weight: 500; text-decoration: none; border-radius: 6px;
 }
-.button:hover { filter: brightness(1.1); }
+.button:hover { background: rgba(217, 79, 129, .12); }
 
 /* ---------- 5. VIDEO EMBED (click-to-load) ---------- */
 .video-embed {
@@ -224,25 +225,28 @@ a:focus-visible, button:focus-visible {
    Everything here only applies once js/main.js adds the "pencil" class to <html>
    (it also inserts the SVG filter these rules use). Body paragraphs stay crisp. */
 
-/* Text and links: headings, nav, links, buttons get the pencil edge */
-.pencil h1, .pencil h2, .pencil h3,
-.pencil .site-name, .pencil .site-nav a,
-.pencil a:not(.skip-link), .pencil .button,
+/* Only the handwritten font (Just Me Again Down Here) gets the pencil edge.
+   Other text, images and videos stay crisp. */
+.pencil .site-name, .pencil .hero-title,
 .pencil .video-play-icon {
   filter: url(#pencil);
 }
 
-/* Underlines use the same line width */
-.pencil a, .pencil a:hover { text-decoration-thickness: var(--line); }
-.pencil .site-nav a:hover, .pencil .site-nav a[aria-current="page"] { text-decoration-thickness: var(--line); }
-
 /* Play button ring, drawn with the same line width */
 .pencil .video-play-icon { border-width: var(--line); }
+
+/* "Get in touch" outline: drawn as a separate pencil line so the text stays crisp */
+.pencil .button { position: relative; border: 0; }
+.pencil .button::before {
+  content: ""; position: absolute; inset: 0;
+  border: var(--line) solid var(--color-accent-text); border-radius: 6px;
+  pointer-events: none; filter: url(#pencil);
+}
 
 /* Project card frame: a pencil-drawn outline sits just inside the card edge */
 .pencil .project-card { position: relative; border: 0; }
 .pencil .project-card::before {
-  content: ""; position: absolute; inset: 6px;
+  content: ""; position: absolute; inset: 0;
   border: var(--line) solid var(--color-pencil);
   border-radius: 8px; pointer-events: none;
   filter: url(#pencil);

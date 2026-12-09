@@ -74,8 +74,16 @@ document.querySelectorAll('.video-play').forEach(function (button) {
       '<feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="shaky"/>' +
       /* fine grain: very slightly thins the line in spots, like graphite on paper */
       '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="8" result="grain"/>' +
-      '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.0 0 0 0 0.55" result="grainAlpha"/>' +
-      '<feComposite in="shaky" in2="grainAlpha" operator="in"/>' +
+      '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.8 0 0 0 0.68" result="grainAlpha"/>' +
+      '<feComposite in="shaky" in2="grainAlpha" operator="in" result="grainy"/>' +
+      /* a few gentle spots: bigger, soft gaps here and there, like a grainy pencil lead */
+      '<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="37" result="spots"/>' +
+      '<feColorMatrix in="spots" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -3.51" result="spotsAlpha"/>' +
+      '<feComposite in="grainy" in2="spotsAlpha" operator="in" result="holes"/>' +
+      /* a few bigger holes (twice the size, about 1 in 5 of all holes) */
+      '<feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="53" result="bigSpots"/>' +
+      '<feColorMatrix in="bigSpots" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -3.51" result="bigSpotsAlpha"/>' +
+      '<feComposite in="holes" in2="bigSpotsAlpha" operator="in"/>' +
     '</filter></svg>';
   var holder = document.createElement('div');
   holder.innerHTML = svg;
